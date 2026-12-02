@@ -197,3 +197,29 @@ formspree('initForm', { formElement: '#contact-form', formId: 'xwvznzez' });
         window.addEventListener('load', loadMap);
     }
 })();
+
+/* Reviews: clamp long text, toggle full view */
+(function () {
+    var cards = document.querySelectorAll('.review-text');
+    if (!cards.length) return;
+    function update() {
+        cards.forEach(function (p) {
+            var btn = p.parentNode.querySelector('.review-more');
+            if (!btn || btn.getAttribute('aria-expanded') === 'true') return;
+            btn.classList.toggle('hidden', p.scrollHeight <= p.clientHeight + 1);
+        });
+    }
+    cards.forEach(function (p) {
+        var btn = p.parentNode.querySelector('.review-more');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+            var open = btn.getAttribute('aria-expanded') === 'true';
+            p.classList.toggle('line-clamp-6', open);
+            btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+            btn.textContent = open ? '전체보기' : '접기';
+        });
+    });
+    update();
+    window.addEventListener('resize', update);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(update);
+})();
