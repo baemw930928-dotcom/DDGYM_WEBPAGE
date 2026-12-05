@@ -88,10 +88,6 @@ if (!modals.includes('id="privacy-modal"') || !modals.includes('id="terms-modal"
 const hash8 = (f) => require('crypto').createHash('sha256').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8);
 const cssHref = `/styles.css?v=${hash8('styles.css')}`;
 const jsHref = `/app.js?v=${hash8('app.js')}`;
-/* keep index.html's cache-busting versions in step too */
-fs.writeFileSync(path.join(ROOT, 'index.html'), index
-    .replace(/\/styles\.css\?v=[0-9a-f]+/g, cssHref)
-    .replace(/\/app\.js\?v=[0-9a-f]+/g, jsHref));
 
 function page({ title, description, url, ogType, jsonld, main }) {
     return `<!DOCTYPE html>
@@ -205,6 +201,52 @@ fs.writeFileSync(path.join(BLOG_DIR, 'index.html'), page({
         blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: `${SITE}/blog/${p.slug}/`, datePublished: p.date })) },
     main: listMain,
 }));
+
+/* home page: latest posts section (between BLOG:LATEST markers) + cache-busting versions */
+const START = '<!-- BLOG:LATEST:START -->', END = '<!-- BLOG:LATEST:END -->';
+if (!index.includes(START) || !index.includes(END)) throw new Error('BLOG:LATEST markers missing in index.html');
+const top = posts.slice(0, 3);
+const readMore = '<span class="mt-auto pt-2 text-sm font-bold text-primary">읽어보기 →</span>';
+let latestCards = '';
+if (top.length === 1) {
+    const p = top[0];
+    latestCards = `<a href="/blog/${p.slug}/" class="group glass-card rounded-[32px] p-7 md:p-10 grid md:grid-cols-[1.15fr_1fr] gap-5 md:gap-12 md:items-center hover:shadow-xl transition-all duration-300">
+<div class="flex flex-col gap-3">
+<time datetime="${p.date}" class="text-xs md:text-sm font-semibold tracking-wide text-primary">${fmtDate(p.date)} · ${esc(p.author)}</time>
+<h3 class="text-[22px] md:text-[30px] leading-snug font-extrabold tracking-tight group-hover:text-primary transition-colors">${esc(p.title)}</h3>
+</div>
+<div class="flex flex-col gap-4">
+<p class="text-[15px] md:text-base leading-relaxed text-on-surface-variant">${esc(p.description)}</p>
+${readMore}
+</div>
+</a>`;
+} else if (top.length > 1) {
+    const cols = top.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3';
+    latestCards = `<div class="relative flex md:grid ${cols} gap-4 md:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-5 px-5 md:mx-0 md:px-0 pb-2 md:pb-0">
+${top.map((p) => `<a href="/blog/${p.slug}/" class="snap-center shrink-0 w-[85%] sm:w-[60%] md:w-auto group glass-card rounded-[28px] p-6 md:p-8 flex flex-col gap-3 hover:shadow-xl transition-all duration-300">
+<time datetime="${p.date}" class="text-xs font-semibold tracking-wide text-primary">${fmtDate(p.date)}</time>
+<h3 class="text-lg md:text-xl font-extrabold tracking-tight leading-snug group-hover:text-primary transition-colors">${esc(p.title)}</h3>
+<p class="text-sm leading-relaxed text-on-surface-variant line-clamp-3">${esc(p.description)}</p>
+${readMore}
+</a>`).join('\n')}
+</div>`;
+}
+const latestSection = top.length ? `<section class="py-section-gap px-container-padding-mobile md:px-container-padding-desktop max-w-7xl mx-auto break-keep" id="blog">
+<div class="text-center mb-8 md:mb-12 space-y-3">
+<span class="block font-label-bold text-label-bold tracking-[0.2em] text-primary">BLOG</span>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-[40px] md:leading-tight tracking-tight">디디짐 블로그</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">트레이닝 현장에서 전하는 디디짐의 이야기</p>
+</div>
+${latestCards}
+<div class="mt-8 md:mt-10 text-center">
+<a href="/blog/" class="inline-flex items-center justify-center rounded-full border border-outline-variant px-6 py-3 font-bold text-on-surface hover:border-primary hover:text-primary transition-colors">전체 글 보기 →</a>
+</div>
+</section>` : '';
+const before = index.slice(0, index.indexOf(START) + START.length);
+const after = index.slice(index.indexOf(END));
+fs.writeFileSync(path.join(ROOT, 'index.html'), (before + (latestSection ? `\n${latestSection}\n` : '\n') + after)
+    .replace(/\/styles\.css\?v=[0-9a-f]+/g, cssHref)
+    .replace(/\/app\.js\?v=[0-9a-f]+/g, jsHref));
 
 /* sitemap */
 const today = new Date().toISOString().slice(0, 10);
