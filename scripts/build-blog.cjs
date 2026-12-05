@@ -136,7 +136,7 @@ const CTA = `<aside class="mt-14 rounded-[28px] bg-primary text-white p-7 md:p-9
 <p class="mt-2 text-sm md:text-[15px] text-white/85">상담은 카카오톡으로 편하게 문의해 주세요. 가격과 이달의 패키지도 확인할 수 있어요.</p>
 </div>
 <div class="flex flex-wrap gap-3">
-<a href="https://open.kakao.com/o/sbE57ahg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-full bg-white text-primary px-6 py-3 font-bold whitespace-nowrap hover:opacity-90 transition-opacity">상담 신청</a>
+<a href="/consult/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-full bg-white text-primary px-6 py-3 font-bold whitespace-nowrap hover:opacity-90 transition-opacity">상담 신청</a>
 <a href="/#pricing" class="inline-flex items-center justify-center rounded-full border border-white/50 px-6 py-3 font-bold whitespace-nowrap hover:bg-white/10 transition-colors">가격 보기</a>
 </div>
 </aside>`;
