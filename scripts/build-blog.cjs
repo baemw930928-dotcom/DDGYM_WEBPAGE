@@ -1,5 +1,5 @@
 /*
- * Blog generator: blog/posts/*.md  →  blog/index.html + blog/<slug>/index.html
+ * Blog generator: blog/posts/*.md  →  blog/index.html + blog/<slug>/index.html + blog/rss.xml
  *
  * Post file format (front matter + simple markdown):
  *   ---
@@ -98,6 +98,7 @@ function page({ title, description, url, ogType, jsonld, main }) {
 <meta name="description" content="${esc(description)}"/>
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large"/>
 <link rel="canonical" href="${url}"/>
+<link rel="alternate" type="application/rss+xml" title="디디짐 블로그" href="${SITE}/blog/rss.xml"/>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
@@ -244,7 +245,10 @@ ${latestCards}
 </section>` : '';
 const before = index.slice(0, index.indexOf(START) + START.length);
 const after = index.slice(index.indexOf(END));
-fs.writeFileSync(path.join(ROOT, 'index.html'), (before + (latestSection ? `\n${latestSection}\n` : '\n') + after)
+const rssLink = `<link rel="alternate" type="application/rss+xml" title="디디짐 블로그" href="${SITE}/blog/rss.xml"/>`;
+let home = before + (latestSection ? `\n${latestSection}\n` : '\n') + after;
+if (!home.includes('application/rss+xml')) home = home.replace(/(<link rel="canonical"[^>]*>\n)/, `$1${rssLink}\n`);
+fs.writeFileSync(path.join(ROOT, 'index.html'), home
     .replace(/\/styles\.css\?v=[0-9a-f]+/g, cssHref)
     .replace(/\/app\.js\?v=[0-9a-f]+/g, jsHref));
 
@@ -258,4 +262,28 @@ fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="
 ${urls.map(([loc, lm, cf, pr]) => `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lm}</lastmod>\n    <changefreq>${cf}</changefreq>\n    <priority>${pr}</priority>\n  </url>`).join('\n')}
 </urlset>
 `);
+/* RSS feed (네이버 서치어드바이저 RSS 제출용) */
+const rfc822 = (d) => new Date(`${d}T09:00:00+09:00`).toUTCString();
+const cdata = (h) => `<![CDATA[${h.replace(/]]>/g, ']]]]><![CDATA[>')}]]>`;
+fs.writeFileSync(path.join(BLOG_DIR, 'rss.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel>
+<title>디디짐 블로그</title>
+<link>${SITE}/blog/</link>
+<description>의정부 1:1 PT 디디짐(d_d GYM) 트레이너들이 트레이닝 현장에서 전하는 운동·관리 이야기</description>
+<language>ko</language>
+<atom:link href="${SITE}/blog/rss.xml" rel="self" type="application/rss+xml"/>
+${posts[0] ? `<lastBuildDate>${rfc822(posts[0].date)}</lastBuildDate>\n` : ''}${posts.map((p) => `<item>
+<title>${esc(p.title)}</title>
+<link>${SITE}/blog/${p.slug}/</link>
+<guid isPermaLink="true">${SITE}/blog/${p.slug}/</guid>
+<pubDate>${rfc822(p.date)}</pubDate>
+<dc:creator>${esc(p.author)}</dc:creator>
+<description>${esc(p.description)}</description>
+<content:encoded>${cdata(renderBody(p.body))}</content:encoded>
+</item>`).join('\n')}
+</channel>
+</rss>
+`);
+
 console.log(`blog: ${posts.length} post(s) built`);
