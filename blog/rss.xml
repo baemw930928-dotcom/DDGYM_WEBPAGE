@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel>
+<title>디디짐 블로그</title>
+<link>https://d-dgym.com/blog/</link>
+<description>의정부 1:1 PT 디디짐(d_d GYM) 트레이너들이 트레이닝 현장에서 전하는 운동·관리 이야기</description>
+<language>ko</language>
+<atom:link href="https://d-dgym.com/blog/rss.xml" rel="self" type="application/rss+xml"/>
+<lastBuildDate>Sat, 05 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+<title>50분의 수업 밖에서도, 회원님 곁에 — HYLOG 온라인 PT를 시작합니다</title>
+<link>https://d-dgym.com/blog/hylog-online-pt/</link>
+<guid isPermaLink="true">https://d-dgym.com/blog/hylog-online-pt/</guid>
+<pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+<dc:creator>배명원 대표</dc:creator>
+<description>수업 50분만으로는 다 채워드리지 못했던 관리를 HYLOG 앱 기반 1:1 온라인 PT에 담았습니다. 디디짐 배명원 대표가 직접 전하는 이야기.</description>
+<content:encoded><![CDATA[<p class="my-5">안녕하세요. 여러분의 건강한 변화를 함께 만들어가는 디디짐 대표 배명원입니다.</p>
+<p class="my-5">트레이닝 현장에서 회원님들과 마주하며 땀 흘리는 시간은 언제나 제게 가장 큰 보람입니다. 수업 시간인 하루 50분, 단 1분 1초도 허투루 쓰지 않으려 온 마음과 정성을 다해 지도해 왔습니다.</p>
+<p class="my-5">하지만 수업을 마치고 회원님께서 센터 문을 나서실 때마다, 제 마음 한구석에는 늘 작은 아쉬움이 남곤 했습니다.</p>
+<blockquote class="my-8 border-l-4 border-primary pl-5 md:pl-6 flex flex-col gap-2 text-[18px] md:text-[20px] font-semibold leading-relaxed text-on-surface">
+<p>&quot;오늘 배우신 이 감각을 혼자 운동하실 때도 잘 기억하실 수 있을까?&quot;</p>
+<p>&quot;회원님께서 수행하신 모든 운동 종목과 무게, 횟수, 그리고 변화의 과정을 세밀하게 기록해서 손에 쥐여드리고 싶은데...&quot;</p>
+</blockquote>
+<p class="my-5">현장에서 한 분 한 분의 자세를 잡아드리고 호흡을 맞추다 보면, 그 모든 데이터를 꼼꼼히 정리하고 수업 외 시간까지 세심하게 챙겨드리는 데에는 현실적인 시간의 한계가 있었습니다. 더 깊고, 더 빈틈없는 밀착 관리를 해드리고 싶은 마음은 굴뚝같은데 몸이 하나뿐이라 늘 죄송하고 안타까웠습니다.</p>
+<p class="my-5">오랜 고민 끝에, 마침내 그 해답을 찾았습니다. 바로 <strong class="font-bold text-on-surface">HYLOG(하이로그) 전용 어플리케이션을 활용한 '온라인 PT'</strong>입니다.</p>
+<p class="my-5">이제 50분의 수업 시간에만 머물지 않고, 회원님의 24시간과 4주의 여정 곁에 함께 서려 합니다.</p>
+<h2 class="mt-12 mb-4 text-[22px] md:text-[26px] font-extrabold tracking-tight text-on-surface">숙제만 던져주는 온라인 PT가 아닙니다</h2>
+<p class="my-5">디디짐의 온라인 PT는 단순히 &quot;오늘 이 운동하세요&quot;라고 숙제만 던져주는 방식이 아닙니다.</p>
+<ul class="my-6 flex flex-col gap-3 rounded-[24px] bg-surface-container-low p-6 md:p-7">
+<li class="flex gap-3"><span class="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true"></span><span>오직 회원님 한 분의 몸 상태와 목표에 맞춘 <strong class="font-bold text-on-surface">4주 실천 가능 맞춤 프로그램</strong>을 설계해 드립니다.</span></li>
+<li class="flex gap-3"><span class="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true"></span><span>HYLOG 앱을 통해 매일의 운동 종목과 수행 기록, 식단, 체지방 변화까지 한눈에 보이도록 <strong class="font-bold text-on-surface">세밀하게 데이터로 관리</strong>해 드립니다.</span></li>
+<li class="flex gap-3"><span class="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true"></span><span>혼자 운동하실 때도 흔들리지 않도록, 보내주시는 사진과 영상을 꼼꼼히 살펴보며 <strong class="font-bold text-on-surface">1:1 자세 피드백</strong>을 드립니다.</span></li>
+<li class="flex gap-3"><span class="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true"></span><span>무엇보다 온라인만의 아쉬움이나 자세 교정의 한계는 <strong class="font-bold text-on-surface">현장 PT 서비스와 유기적으로 연결</strong>하여 빈틈없이 채워나갈 수 있습니다.</span></li>
+</ul>
+<h2 class="mt-12 mb-4 text-[22px] md:text-[26px] font-extrabold tracking-tight text-on-surface">내 몸이 바뀌는 기록을 함께</h2>
+<p class="my-5">운동은 혼자 외롭게 버티는 싸움이 아니라, 내 몸을 이해하고 올바른 기록을 쌓아가는 즐거운 과정이어야 한다고 믿습니다.</p>
+<p class="my-5">그동안 시간의 한계로 다 전해드리지 못했던 저의 진심과 디테일한 관리를 이제 HYLOG 온라인 PT에 모두 담았습니다. 작심삼일로 끝나는 막막한 운동이 아니라, 매일 내 몸이 바뀌는 기록을 함께 만들어가고 싶으신 분들은 언제든 편하게 문을 두드려 주세요.</p>
+<p class="my-5">여러분의 가장 든든한 페이스메이커가 되어 기다리고 있겠습니다. 감사합니다.</p>]]></content:encoded>
+</item>
+</channel>
+</rss>

@@ -14,5 +14,5 @@
    ```
 
 2. 본문: 빈 줄로 문단 구분, `## 소제목`, `* 목록`, `> 인용`, `**굵게**`.
-3. `npm run build` → `blog/index.html`(목록), `blog/<slug>/index.html`(글), `sitemap.xml` 이 갱신됩니다.
+3. `npm run build` → `blog/index.html`(목록), `blog/<slug>/index.html`(글), `blog/rss.xml`(RSS), `sitemap.xml`, 홈페이지 최신 글 영역이 갱신됩니다.
    메뉴·푸터는 `index.html` 에서 복사되므로 메뉴를 바꾼 뒤에도 `npm run build` 를 다시 실행하세요.
