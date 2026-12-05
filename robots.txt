@@ -1,4 +1,29 @@
 User-agent: *
 Allow: /
 
+# 검색·AI 크롤러 명시 허용 (네이버 Yeti, 구글/Gemini, Bing, ChatGPT, Claude, Perplexity)
+User-agent: Yeti
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
 Sitemap: https://d-dgym.com/sitemap.xml
