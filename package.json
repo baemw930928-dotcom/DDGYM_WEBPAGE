@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "build": "node scripts/build-blog.cjs && npm run build:css && node scripts/build-blog.cjs",
+    "build:blog": "node scripts/build-blog.cjs",
     "build:css": "tailwindcss -i ./src/input.css -o ./styles.css --minify",
     "build:icons": "node scripts/inline-icons.cjs",
     "build:images": "node scripts/optimize-images.cjs",
