@@ -223,3 +223,11 @@ formspree('initForm', { formElement: '#contact-form', formId: 'xwvznzez' });
     window.addEventListener('resize', update);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(update);
 })();
+
+/* Monthly special: show current month (KST) */
+(function () {
+    var els = document.querySelectorAll('[data-current-month]');
+    if (!els.length) return;
+    var m = new Date(Date.now() + 9 * 3600 * 1000).getUTCMonth() + 1;
+    els.forEach(function (el) { el.textContent = m + '월'; });
+})();
