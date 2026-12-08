@@ -8,9 +8,15 @@
   </url>
   <url>
     <loc>https://d-dgym.com/blog/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://d-dgym.com/blog/online-pt-start/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://d-dgym.com/blog/hylog-online-pt/</loc>
