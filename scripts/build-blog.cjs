@@ -10,6 +10,7 @@
  *   slug: url-slug            (영문 소문자·숫자·하이픈)
  *   ---
  *   본문: 빈 줄로 문단 구분, "## 소제목", "* 목록", "> 인용", **굵게**
+ *   마무리 문구: 줄 앞에 ">> " (크고 은은하게 가운데 정렬)
  *   이미지: 한 줄에 ![대체텍스트](/img/blog/파일.jpg)  (같은 이름의 .webp 가 있으면 자동 사용)
  *
  * The nav and footer are copied from index.html so the blog stays in sync.
@@ -82,6 +83,10 @@ function renderBody(md) {
             const v = hash8(src.slice(1));
             const source = webp !== src && fs.existsSync(path.join(ROOT, webp)) ? `<source type="image/webp" srcset="${webp}?v=${hash8(webp.slice(1))}"/>` : '';
             return `<figure class="my-8"><picture>${source}<img src="${src}?v=${v}" width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy" decoding="async" class="mx-auto block h-auto w-auto max-w-full max-h-[720px] rounded-[20px] border border-outline-variant/40"/></picture></figure>`;
+        }
+        if (lines.every((l) => l.startsWith('>> '))) {
+            const ps = lines.map((l) => `<p>${inline(l.slice(3))}</p>`).join('\n');
+            return `<div class="mt-16 mb-6 flex flex-col items-center text-center"><span class="mb-8 h-px w-16 bg-gradient-to-r from-transparent via-primary/50 to-transparent" aria-hidden="true"></span><div class="flex flex-col gap-3 text-[19px] md:text-[22px] font-medium leading-[1.8] tracking-tight text-on-surface-variant/80 break-keep">\n${ps}\n</div></div>`;
         }
         if (lines.every((l) => l.startsWith('>'))) {
             const ps = lines.map((l) => `<p>${inline(l.replace(/^>\s?/, ''))}</p>`).join('\n');
