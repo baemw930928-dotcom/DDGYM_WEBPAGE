@@ -12,6 +12,7 @@
  *   본문: 빈 줄로 문단 구분, "## 소제목", "* 목록", "> 인용", **굵게**
  *   마무리 문구: 줄 앞에 ">> " (크고 은은하게 가운데 정렬)
  *   이미지: 한 줄에 ![대체텍스트](/img/blog/파일.jpg)  (같은 이름의 .webp 가 있으면 자동 사용)
+ *           빈 줄 없이 여러 줄 연속 → PC는 나란히, 모바일은 옆으로 넘겨보기
  *
  * The nav and footer are copied from index.html so the blog stays in sync.
  * Run: npm run build   (blog → CSS → blog again so every page gets the new CSS version)
@@ -63,6 +64,8 @@ function imgSize(file) {
     throw new Error(`cannot read size of ${file}`);
 }
 
+const SWIPE_ICON = '<svg class="ms-icon text-lg" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M470-80q-21.88 0-41.94-8T392-112L184-320l15-22q11-16 28.5-22.5T264-366l96 26v-340q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v420l-124-33 139.18 139.18Q442-147 451.13-143.5q9.13 3.5 18.87 3.5h170q42 0 71-29t29-71v-180q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v180q0 66-47 113T640-80H470Zm17-290v-170q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v170h-60Zm126 0v-130q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v130h-60Zm-46 105Zm313-435H700v-40h133q-75-65-164.5-102.5T480-880q-99 0-188.5 37.5T127-740h133v40H80v-180h40v93q78-62 169-97.5T480-920q100 0 191 35.5T840-787v-93h40v180Z"/></svg>';
+
 function renderBody(md) {
     return md.split(/\n\s*\n/).map((block) => {
         const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
@@ -73,16 +76,29 @@ function renderBody(md) {
             const lis = lines.map((l) => `<li class="flex gap-3"><span class="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true"></span><span>${inline(l.slice(2))}</span></li>`).join('\n');
             return `<ul class="my-6 flex flex-col gap-3 rounded-[24px] bg-surface-container-low p-6 md:p-7">\n${lis}\n</ul>`;
         }
-        const img = lines.length === 1 && lines[0].match(/^!\[([^\]]*)\]\((\/[^)\s]+)\)$/);
-        if (img) {
-            const [, alt, src] = img;
-            const file = path.join(ROOT, src);
-            if (!fs.existsSync(file)) throw new Error(`image not found: ${src}`);
-            const { w, h } = imgSize(file);
-            const webp = src.replace(/\.(jpe?g|png)$/i, '.webp');
-            const v = hash8(src.slice(1));
-            const source = webp !== src && fs.existsSync(path.join(ROOT, webp)) ? `<source type="image/webp" srcset="${webp}?v=${hash8(webp.slice(1))}"/>` : '';
-            return `<figure class="my-8"><picture>${source}<img src="${src}?v=${v}" width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy" decoding="async" class="mx-auto block h-auto w-auto max-w-full max-h-[720px] rounded-[20px] border border-outline-variant/40"/></picture></figure>`;
+        const IMG_RE = /^!\[([^\]]*)\]\((\/[^)\s]+)\)$/;
+        if (lines.every((l) => IMG_RE.test(l))) {
+            const imgs = lines.map((l) => {
+                const [, alt, src] = l.match(IMG_RE);
+                const file = path.join(ROOT, src);
+                if (!fs.existsSync(file)) throw new Error(`image not found: ${src}`);
+                const { w, h } = imgSize(file);
+                const webp = src.replace(/\.(jpe?g|png)$/i, '.webp');
+                const source = webp !== src && fs.existsSync(path.join(ROOT, webp)) ? `<source type="image/webp" srcset="${webp}?v=${hash8(webp.slice(1))}"/>` : '';
+                return { alt, src, w, h, source, v: hash8(src.slice(1)) };
+            });
+            if (imgs.length === 1) {
+                const i = imgs[0];
+                return `<figure class="my-8"><picture>${i.source}<img src="${i.src}?v=${i.v}" width="${i.w}" height="${i.h}" alt="${esc(i.alt)}" loading="lazy" decoding="async" class="mx-auto block h-auto w-auto max-w-full max-h-[720px] rounded-[20px] border border-outline-variant/40"/></picture></figure>`;
+            }
+            /* several images in one block: side by side (same height) on desktop, swipe on mobile */
+            const items = imgs.map((i) => `<figure class="snap-center shrink-0 md:shrink md:[flex:var(--r)_1_0%]" style="--r:${(i.w / i.h).toFixed(4)}"><picture>${i.source}<img src="${i.src}?v=${i.v}" width="${i.w}" height="${i.h}" alt="${esc(i.alt)}" loading="lazy" decoding="async" class="block h-[440px] w-auto max-w-none md:h-auto md:w-full md:max-w-full rounded-[20px] border border-outline-variant/40"/></picture></figure>`).join('\n');
+            return `<div class="my-8">
+<div class="md:hidden flex items-center justify-center gap-1.5 mb-3 text-on-surface-variant/60">${SWIPE_ICON}<span class="font-label-sm text-label-sm">옆으로 밀어보세요</span></div>
+<div class="relative flex items-start gap-3 md:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-5 px-5 md:mx-0 md:px-0">
+${items}
+</div>
+</div>`;
         }
         if (lines.every((l) => l.startsWith('>> '))) {
             const ps = lines.map((l) => `<p>${inline(l.slice(3))}</p>`).join('\n');
