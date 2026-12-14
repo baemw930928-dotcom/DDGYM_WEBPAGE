@@ -58,7 +58,14 @@
 <div class="mt-16 mb-6 flex flex-col items-center text-center"><span class="mb-8 h-px w-16 bg-gradient-to-r from-transparent via-primary/50 to-transparent" aria-hidden="true"></span><div class="flex flex-col gap-3 text-[19px] md:text-[22px] font-medium leading-[1.8] tracking-tight text-on-surface-variant/80 break-keep">
 <p>시간이 지날수록 우리는 함께 발전할 것입니다.</p>
 <p>그리고 디디짐은 언제나 회원님께 더 나은 서비스를 드리기 위해 최선을 다하겠습니다.</p>
-</div></div>]]></content:encoded>
+</div></div>
+<div class="my-10 flex flex-col items-center gap-3">
+<div class="flex items-center justify-center gap-3">
+<a href="https://apps.apple.com/kr/app/id6839119846" target="_blank" rel="noopener noreferrer" class="inline-block rounded-[10px] transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"><img src="/img/badge-app-store-ko.svg" width="156" height="48" alt="App Store에서 다운로드하기" class="block h-12 w-auto"/></a>
+<a href="https://play.google.com/store/apps/details?id=net.brightthumb.hylog" target="_blank" rel="noopener noreferrer" class="inline-block rounded-[10px] transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"><img src="/img/badge-google-play-ko.svg" width="162" height="48" alt="Google Play에서 다운로드" class="block h-12 w-auto"/></a>
+</div>
+<p class="font-label-sm text-xs md:text-[13px] text-on-surface-variant text-center">디디짐 공식 트레이닝 앱 Hylog · 회원 등록 후 담당 트레이너와 연결돼요.</p>
+</div>]]></content:encoded>
 </item>
 <item>
 <title>침대 밖으로 나오는 게 제일 어려운 당신을 위해, 판을 깔아두었습니다.</title>
