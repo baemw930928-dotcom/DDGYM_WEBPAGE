@@ -92,10 +92,11 @@ function renderBody(md) {
                 return `<figure class="my-8"><picture>${i.source}<img src="${i.src}?v=${i.v}" width="${i.w}" height="${i.h}" alt="${esc(i.alt)}" loading="lazy" decoding="async" class="mx-auto block h-auto w-auto max-w-full max-h-[720px] rounded-[20px] border border-outline-variant/40"/></picture></figure>`;
             }
             /* several images in one block: side by side (same height) on desktop, swipe on mobile */
-            const items = imgs.map((i) => `<figure class="snap-center shrink-0 md:shrink md:[flex:var(--r)_1_0%]" style="--r:${(i.w / i.h).toFixed(4)}"><picture>${i.source}<img src="${i.src}?v=${i.v}" width="${i.w}" height="${i.h}" alt="${esc(i.alt)}" loading="lazy" decoding="async" class="block h-[440px] w-auto max-w-none md:h-auto md:w-full md:max-w-full rounded-[20px] border border-outline-variant/40"/></picture></figure>`).join('\n');
+            const grid = imgs.length >= 4; /* 4장 이상: PC에서 2열 격자 */
+            const items = imgs.map((i) => `<figure class="snap-center shrink-0 ${grid ? 'md:shrink' : 'md:shrink md:[flex:var(--r)_1_0%]'}" style="--r:${(i.w / i.h).toFixed(4)}"><picture>${i.source}<img src="${i.src}?v=${i.v}" width="${i.w}" height="${i.h}" alt="${esc(i.alt)}" loading="lazy" decoding="async" class="block h-[440px] w-auto max-w-none md:h-auto md:w-full md:max-w-full rounded-[20px] border border-outline-variant/40"/></picture></figure>`).join('\n');
             return `<div class="my-8">
 <div class="md:hidden flex items-center justify-center gap-1.5 mb-3 text-on-surface-variant/60">${SWIPE_ICON}<span class="font-label-sm text-label-sm">옆으로 밀어보세요</span></div>
-<div class="relative flex items-start gap-3 md:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-5 px-5 md:mx-0 md:px-0">
+<div class="relative flex items-start gap-3 md:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-5 px-5 md:mx-0 md:px-0${grid ? ' md:grid md:grid-cols-2' : ''}">
 ${items}
 </div>
 </div>`;
