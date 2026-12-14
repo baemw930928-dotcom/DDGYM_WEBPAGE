@@ -10,6 +10,7 @@
  *   slug: url-slug            (영문 소문자·숫자·하이픈)
  *   ---
  *   본문: 빈 줄로 문단 구분, "## 소제목", "* 목록", "> 인용", **굵게**
+ *   이미지: 한 줄에 ![대체텍스트](/img/blog/파일.jpg)  (같은 이름의 .webp 가 있으면 자동 사용)
  *
  * The nav and footer are copied from index.html so the blog stays in sync.
  * Run: npm run build   (blog → CSS → blog again so every page gets the new CSS version)
@@ -43,6 +44,24 @@ function parsePost(file) {
     return meta;
 }
 
+function hash8(f) {
+    return require('crypto').createHash('sha256').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8);
+}
+
+/* width/height of a JPEG or PNG, so images reserve their space */
+function imgSize(file) {
+    const b = fs.readFileSync(file);
+    if (b.readUInt32BE(0) === 0x89504e47) return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+    let i = 2;
+    while (i < b.length) {
+        const m = b[i + 1];
+        const len = b.readUInt16BE(i + 2);
+        if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return { h: b.readUInt16BE(i + 5), w: b.readUInt16BE(i + 7) };
+        i += 2 + len;
+    }
+    throw new Error(`cannot read size of ${file}`);
+}
+
 function renderBody(md) {
     return md.split(/\n\s*\n/).map((block) => {
         const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
@@ -52,6 +71,17 @@ function renderBody(md) {
         if (lines.every((l) => /^[*-] /.test(l))) {
             const lis = lines.map((l) => `<li class="flex gap-3"><span class="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true"></span><span>${inline(l.slice(2))}</span></li>`).join('\n');
             return `<ul class="my-6 flex flex-col gap-3 rounded-[24px] bg-surface-container-low p-6 md:p-7">\n${lis}\n</ul>`;
+        }
+        const img = lines.length === 1 && lines[0].match(/^!\[([^\]]*)\]\((\/[^)\s]+)\)$/);
+        if (img) {
+            const [, alt, src] = img;
+            const file = path.join(ROOT, src);
+            if (!fs.existsSync(file)) throw new Error(`image not found: ${src}`);
+            const { w, h } = imgSize(file);
+            const webp = src.replace(/\.(jpe?g|png)$/i, '.webp');
+            const v = hash8(src.slice(1));
+            const source = webp !== src && fs.existsSync(path.join(ROOT, webp)) ? `<source type="image/webp" srcset="${webp}?v=${hash8(webp.slice(1))}"/>` : '';
+            return `<figure class="my-8"><picture>${source}<img src="${src}?v=${v}" width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy" decoding="async" class="mx-auto block h-auto w-auto max-w-full max-h-[720px] rounded-[20px] border border-outline-variant/40"/></picture></figure>`;
         }
         if (lines.every((l) => l.startsWith('>'))) {
             const ps = lines.map((l) => `<p>${inline(l.replace(/^>\s?/, ''))}</p>`).join('\n');
@@ -85,7 +115,6 @@ const footer = pick('<footer', '</footer>');
 /* privacy / terms modals opened from the footer */
 const modals = index.slice(index.indexOf('</footer>') + '</footer>'.length, index.indexOf('<!-- Formspree Ajax SDK -->')).trim();
 if (!modals.includes('id="privacy-modal"') || !modals.includes('id="terms-modal"')) throw new Error('modals not found in index.html');
-const hash8 = (f) => require('crypto').createHash('sha256').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8);
 const cssHref = `/styles.css?v=${hash8('styles.css')}`;
 const jsHref = `/app.js?v=${hash8('app.js')}`;
 
