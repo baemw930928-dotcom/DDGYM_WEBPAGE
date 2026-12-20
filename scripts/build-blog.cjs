@@ -182,7 +182,7 @@ ${JSON.stringify(jsonld, null, 2)}
 <link rel="stylesheet" href="${cssHref}"/>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" crossorigin="anonymous"/>
 </head>
-<body class="bg-background text-on-surface antialiased min-h-screen flex flex-col selection:bg-primary-fixed selection:text-on-primary-fixed overflow-x-hidden">
+<body class="bg-background text-on-surface antialiased min-h-screen flex flex-col pb-[calc(3.25rem+env(safe-area-inset-bottom))] selection:bg-primary-fixed selection:text-on-primary-fixed overflow-x-hidden">
 <!-- 이 파일은 scripts/build-blog.cjs 가 생성합니다. 직접 수정하지 말고 blog/posts/*.md 를 고친 뒤 npm run build:blog 를 실행하세요. -->
 ${nav}
 <main id="top" class="flex-grow pt-20">
